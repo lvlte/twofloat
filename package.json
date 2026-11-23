@@ -58,6 +58,8 @@
     "test": "npm run test:unit && npm run test:prejl && npm run test:jl",
     "prebuild": "rm -Rf dist && mkdir dist",
     "build": "tsdown",
+    "postbuild": "publint && attw --pack . --profile strict && npm run build:smoke",
+    "build:smoke": "node test/smoke/.mjs && node test/smoke/.cjs && node test/smoke/umd.js",
     "prepublishOnly": "npm test && npm run build",
     "lint": "xo --quiet",
     "lint:fix": "xo --fix --quiet"
