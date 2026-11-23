@@ -8,7 +8,7 @@ export default [{
     reportUnusedInlineConfigs: 'error',
   },
 }, {
-  ignores: ['./package.json'],
+  ignores: ['./package.json', './test/smoke/*'],
 }, {
   rules: {
     'curly': ['error', 'multi-line'],
@@ -23,6 +23,10 @@ export default [{
     }],
     'new-cap': ['error', {
       capIsNewExceptionPattern: '^(?:Accurate)?DW',
+    }],
+    '@stylistic/quotes': ['error', 'single', {
+      avoidEscape: true,
+      allowTemplateLiterals: 'avoidEscape',
     }],
     '@stylistic/quote-props': ['error', 'consistent-as-needed'],
     '@stylistic/brace-style': ['error', 'stroustrup', {
@@ -56,6 +60,8 @@ export default [{
       ],
       allowSamePrecedence: true,
     }],
+    'no-redeclare': 'off',
+    '@typescript-eslint/no-redeclare': 'off', // checked by tsc
     '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
     '@typescript-eslint/naming-convention': 'off',
     '@typescript-eslint/triple-slash-reference': 'off',
@@ -70,7 +76,7 @@ export default [{
       allowNullableEnum: false,
       allowNullableNumber: false,
       allowNullableObject: true,
-      allowNullableString: false,
+      allowNullableString: true,
       allowNumber: true,
       allowString: true,
     }],
@@ -94,6 +100,7 @@ export default [{
     }],
     'regexp/prefer-named-capture-group': 'off',
     'require-unicode-regexp': 'off',
+    'n/prefer-global/process': 'off',
   },
 }, {
   files: ['src/pre/*'],
