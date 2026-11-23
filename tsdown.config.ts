@@ -5,6 +5,8 @@ import { defineConfig } from 'tsdown';
 
 export default defineConfig([{
   format: 'esm',
+  platform: 'neutral',
+  target: 'es2016',
   unbundle: true,
   entry: './src/index.ts',
   outDir: './dist/esm',
@@ -17,6 +19,8 @@ export default defineConfig([{
   },
 }, {
   format: 'cjs',
+  platform: 'node',
+  target: 'es2016',
   unbundle: true,
   entry: 'src/index.ts',
   outDir: './dist/cjs',
