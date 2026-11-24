@@ -111,7 +111,9 @@ export default [{
 }, {
   files: ['test/**/*'],
   rules: {
-    'import-x/order': 'off',
+    'import-x/order': ['error', {
+      'newlines-between': 'always-and-inside-groups',
+    }],
     'node-test/no-import-test-files': 'off',
     '@typescript-eslint/dot-notation': 'off',
     'import-x/no-unassigned-import': ['error', {
