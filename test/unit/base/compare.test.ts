@@ -3,8 +3,10 @@
  */
 
 import { describe, expect, test } from '@jest/globals';
-import { randomFn, type Sign } from '../utils.js';
 import { nextFloat, prevFloat } from '@lvlte/ulp';
+import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+
+import { randomFn, type Sign } from '../../utils.js';
 import {
   type TwoF64,
   eq,
@@ -28,9 +30,7 @@ import {
   PI,
   isInfinite,
   normalize,
-} from '../../src/index.js';
-
-import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+} from '../../../src/index.js';
 
 const rng = xoroshiro128plus(7654);
 const random = randomFn(rng, true);

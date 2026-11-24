@@ -3,9 +3,10 @@
  */
 
 import { describe, expect, test } from '@jest/globals';
-import { type Sign, rand2Fn, shuffle } from '../utils.js';
 import { nextFloat, prevFloat } from '@lvlte/ulp';
 import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+
+import { type Sign, rand2Fn, shuffle } from '../../utils.js';
 import {
   type TwoF64,
   INF,
@@ -24,7 +25,7 @@ import {
   round,
   sign,
   trunc,
-} from '../../src/index.js';
+} from '../../../src/index.js';
 
 const rng = xoroshiro128plus(1234);
 const rand2 = rand2Fn(rng, true);
