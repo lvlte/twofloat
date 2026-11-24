@@ -14,5 +14,5 @@ assert.equal(lo, 1.1102230246251564e-17);
 const duration = (performance.now() - start).toFixed(4);
 const check = styleText('green', '✓');
 const build = styleText('cyan', '[ESM]');
-const time = styleText('gray', `(${duration}ms)`);
+const time = styleText('gray', `(${duration} ms)`);
 console.log(check, build, time);
