@@ -8,6 +8,13 @@
  * separately).
  */
 
+import { writeFileSync } from 'node:fs';
+import { styleText } from 'node:util';
+import path from 'node:path';
+
+import { exponent, FLOAT64_MIN } from '@lvlte/ulp';
+import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+
 import {
   normalize as _normalize,
   split,
@@ -36,9 +43,7 @@ import {
   initArgsList,
 } from '../../utils.js';
 
-import { exponent, FLOAT64_MIN } from '@lvlte/ulp';
-import { writeFileSync } from 'node:fs';
-import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+const timestamp = performance.now();
 
 // Wrap normalize so it is tested with the |x| ≥ |y| condition satisfied
 const normalize: typeof _normalize = (x, y) => Math.abs(x) >= Math.abs(y)
@@ -101,6 +106,12 @@ const testset = { argsList, fnOutput };
 
 // Export as JSON
 const testsetJSON = JSON.stringify(testset);
-writeFileSync('test/accuracy/pre/output/algorithms.json', testsetJSON, 'utf8');
+const { filename, dirname } = import.meta;
+const basename = path.basename(filename, path.extname(filename));
+writeFileSync(path.join(dirname, 'output', `${basename}.json`), testsetJSON, 'utf8');
 
-console.log('prerun algorithms.ts done');
+const duration = Math.round(performance.now() - timestamp);
+const check = styleText('green', '✓');
+const testfile = styleText('cyan', basename);
+const time = styleText('gray', `(${duration} ms)`);
+console.log(check, testfile, time);

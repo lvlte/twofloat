@@ -2,6 +2,13 @@
  * @file Pre-test for trigonometric and hyperbolic functions and their inverses
  */
 
+import { writeFileSync } from 'node:fs';
+import { styleText } from 'node:util';
+import path from 'node:path';
+
+import { exponent } from '@lvlte/ulp';
+import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+
 import {
   abs,
   add11,
@@ -70,9 +77,7 @@ import {
   type PArgsFnType,
 } from '../../utils.js';
 
-import { exponent } from '@lvlte/ulp';
-import { writeFileSync } from 'node:fs';
-import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+const timestamp = performance.now();
 
 // Functions to test grouped by signature
 const fnBySig = {
@@ -273,6 +278,12 @@ const testset = { argsList, fnOutput };
 
 // Export as JSON
 const testsetJSON = JSON.stringify(testset);
-writeFileSync('test/accuracy/pre/output/trig-hyp.json', testsetJSON, 'utf8');
+const { filename, dirname } = import.meta;
+const basename = path.basename(filename, path.extname(filename));
+writeFileSync(path.join(dirname, 'output', `${basename}.json`), testsetJSON, 'utf8');
 
-console.log('prerun trig-hyp.ts done');
+const duration = Math.round(performance.now() - timestamp);
+const check = styleText('green', '✓');
+const testfile = styleText('cyan', basename);
+const time = styleText('gray', `(${duration} ms)`);
+console.log(check, testfile, time);

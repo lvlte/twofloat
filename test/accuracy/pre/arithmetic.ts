@@ -2,17 +2,12 @@
  * @file Pre-test for arithmetic functions
  */
 
-import {
-  type f64,
-  type TwoF64,
-  normalize,
-  sum1,
-  prod1,
-  sum2,
-  prod2,
-  sub12,
-  div12,
-} from '../../../src/index.js';
+import { writeFileSync } from 'node:fs';
+import { styleText } from 'node:util';
+import path from 'node:path';
+
+import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+import { exponent, FLOAT64_MIN } from '@lvlte/ulp';
 
 import {
   type FnSig,
@@ -26,9 +21,19 @@ import {
   collectOutputs,
 } from '../../utils.js';
 
-import { exponent, FLOAT64_MIN } from '@lvlte/ulp';
-import { writeFileSync } from 'node:fs';
-import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+import {
+  type f64,
+  type TwoF64,
+  normalize,
+  sum1,
+  prod1,
+  sum2,
+  prod2,
+  sub12,
+  div12,
+} from '../../../src/index.js';
+
+const timestamp = performance.now();
 
 // Functions to test grouped by signature
 const fnBySig = {
@@ -105,6 +110,12 @@ const testset = { argsList, fnOutput };
 
 // Export as JSON
 const testsetJSON = JSON.stringify(testset);
-writeFileSync('test/accuracy/pre/output/arithmetic.json', testsetJSON, 'utf8');
+const { filename, dirname } = import.meta;
+const basename = path.basename(filename, path.extname(filename));
+writeFileSync(path.join(dirname, 'output', `${basename}.json`), testsetJSON, 'utf8');
 
-console.log('prerun arithmetic.ts done');
+const duration = Math.round(performance.now() - timestamp);
+const check = styleText('green', '✓');
+const testfile = styleText('cyan', basename);
+const time = styleText('gray', `(${duration} ms)`);
+console.log(check, testfile, time);

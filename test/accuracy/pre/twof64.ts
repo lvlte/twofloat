@@ -2,9 +2,14 @@
  * @file Pre-test for twof64 helpers
  */
 
+import { writeFileSync } from 'node:fs';
+import { styleText } from 'node:util';
+import path from 'node:path';
+
 import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
 import { uniformBigInt } from 'pure-rand/distribution/uniformBigInt';
 import { uniformInt } from 'pure-rand/distribution/uniformInt';
+
 import {
   collectOutputs,
   initArgsList,
@@ -14,9 +19,10 @@ import {
   type UnionToIntersection,
 } from '../../utils.js';
 
-import { writeFileSync } from 'node:fs';
 import { type TwoF64, twof64 } from '../../../src/index.js';
 import { type Rational } from '../../../src/convert/from-rational.js';
+
+const timestamp = performance.now();
 
 const { fromLiteral, fromRational, fromString } = twof64;
 
@@ -189,6 +195,12 @@ argsList['r'] = argsList['r'].map(([[p, q]]) => [[p.toString(), q.toString()]] a
 
 // Export as JSON
 const testsetJSON = JSON.stringify(testset);
-writeFileSync('test/accuracy/pre/output/twof64.json', testsetJSON, 'utf8');
+const { filename, dirname } = import.meta;
+const basename = path.basename(filename, path.extname(filename));
+writeFileSync(path.join(dirname, 'output', `${basename}.json`), testsetJSON, 'utf8');
 
-console.log('prerun twof64.ts done');
+const duration = Math.round(performance.now() - timestamp);
+const check = styleText('green', '✓');
+const testfile = styleText('cyan', basename);
+const time = styleText('gray', `(${duration} ms)`);
+console.log(check, testfile, time);
