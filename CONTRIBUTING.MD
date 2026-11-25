@@ -96,7 +96,8 @@ If you use [VS Code](https://code.visualstudio.com/), the repository includes pr
 
 If you work without IDE-integrated linting, run `npm run lint` regularly. Use `npm run lint:fix` to resolve standard formatting issues automatically.
 
-> [!NOTE] Some lint rules may be overly strict or simply not apply:
+> [!NOTE]
+> Some lint rules may be overly strict or simply not apply:
 > - Locally: you can disable a rule inline if you include a brief comment explaining why.
 > - Globally: if you think a rule should be turned off or adjusted, update `xo.config.ts` and explain why in your commit message.
 
