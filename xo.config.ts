@@ -32,12 +32,24 @@ export default [{
     '@stylistic/brace-style': ['error', 'stroustrup', {
       allowSingleLine: true,
     }],
-    '@stylistic/object-curly-spacing': ['error', 'always', {
-      arraysInObjects: false,
-    }],
-    '@stylistic/object-curly-newline': ['error', {
-      multiline: true,
-      consistent: true,
+    '@stylistic/array-bracket-newline': 'off',
+    '@stylistic/array-bracket-spacing': 'off',
+    '@stylistic/array-element-newline': 'off',
+    '@stylistic/function-call-argument-newline': 'off',
+    '@stylistic/object-curly-spacing': 'off',
+    '@stylistic/object-curly-newline': 'off',
+    '@stylistic/list-style': ['error', {
+      empty: 'never',
+      singleLine: { spacing: 'never' },
+      multiLine: { minItems: 1 },
+      overrides: {
+        '{}': {
+          singleLine: { spacing: 'always' },
+          multiLine: { minItems: 1 },
+        },
+        '()': 'off',
+        '<>': 'off',
+      },
     }],
     '@stylistic/no-multi-spaces': ['error', {
       ignoreEOLComments: true,
@@ -95,6 +107,7 @@ export default [{
     'unicorn/prefer-bigint-literals': 'off',
     'unicorn/prefer-math-trunc': 'off',
     'unicorn/switch-case-braces': ['error', 'avoid'],
+    'unicorn/prefer-iterator-to-array': 'off',
     'unicorn/numeric-separators-style': ['error', {
       onlyIfContainsSeparator: true,
     }],
@@ -114,7 +127,6 @@ export default [{
     'import-x/order': ['error', {
       'newlines-between': 'always-and-inside-groups',
     }],
-    'node-test/no-import-test-files': 'off',
     '@typescript-eslint/dot-notation': 'off',
     'import-x/no-unassigned-import': ['error', {
       allow: ['**/prerun.ts', '**/pre/*'],

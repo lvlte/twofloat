@@ -3,11 +3,12 @@
  */
 
 import { exponent } from '@lvlte/ulp';
-import { type TwoF64, type f64, type int, F64_SPLITTER, normalize } from '../src/index.js';
-import { type Rational } from '../src/convert/from-rational.js';
 import { type RandomGenerator } from 'pure-rand/types/RandomGenerator';
 import { uniformFloat64 } from 'pure-rand/distribution/uniformFloat64';
 import { xoroshiro128plus } from 'pure-rand/generator/xoroshiro128plus';
+
+import { type Rational } from '../src/convert/from-rational.js';
+import { type TwoF64, type f64, type int, F64_SPLITTER, normalize } from '../src/index.js';
 
 type _UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
   (k: infer I) => void

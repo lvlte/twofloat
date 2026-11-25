@@ -81,6 +81,7 @@ const timestamp = performance.now();
 
 // Functions to test grouped by signature
 const fnBySig = {
+  /* eslint-disable @stylistic/list-style -- readability */
   op1: {
     sin_1, cos_1, tan_1, cot_1, sec_1, csc_1,
     asin_1, acos_1, atan_1, acot_1, asec_1, acsc_1,
@@ -94,6 +95,7 @@ const fnBySig = {
   // functions defined in terms of e^x are tested apart from op1/op2 group
   exp1: { sinh_1, cosh_1, tanh_1, coth_1, sech_1, csch_1 },
   exp2: { sinh_2, cosh_2, tanh_2, coth_2, sech_2, csch_2 },
+  /* eslint-enable @stylistic/list-style */
 } satisfies FnBySigOpt;
 
 type FnBySig = typeof fnBySig;

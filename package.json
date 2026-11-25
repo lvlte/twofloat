@@ -100,6 +100,7 @@
   "overrides": {
     "xo": {
       "@stylistic/eslint-plugin": "^6.0.1",
+      "eslint-node-test": "^1.0.1",
       "katex": "^0.18.2"
     },
     "jest": {
