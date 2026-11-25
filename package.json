@@ -50,8 +50,8 @@
   "scripts": {
     "tscheck": "tsc --noEmit && tsc -p ./test/tsconfig.json",
     "test:clean": "rm -Rf ./test/accuracy/pre/output && mkdir \"./test/accuracy/pre/output\"",
-    "test:unit": "jest --verbose",
-    "test:prejl": "tsx ./test/accuracy/prerun.ts",
+    "test:unit": "tsx ./test/unit/run-jest.ts",
+    "test:prejl": "tsx --import ./test/accuracy/loader.ts ./test/accuracy/prerun.ts",
     "test:jl": "julia --project=. ./test/accuracy/runtests.jl",
     "test:nojl": "npm run pretest && npm run test:unit",
     "pretest": "npm run tscheck && npm run lint && npm run test:clean",
