@@ -1,0 +1,46 @@
+# Commits listed here are ignored by `git blame` (ie. hide noisy non-functional
+# changes like linting fixes, etc.). GitHub and GitLab apply this automatically.
+# To enable it locally, run:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# refactor: rename math functions to prevent confusion (2026-07-08)
+b4e8ea61d949e29dbab4e4275d0eeffaa76b32d7
+
+# Doc: consolidate and homogenise + some fix (2026-08-03)
+71a101f6945b5c9489d1533137448773ce66262e
+
+# style: prefer single quotes + fix import linting (2026-09-21)
+eb920a0319ab0f3bdc595f6a4c19862fdc2e3e8d
+
+# style: prefer ternary expressions + related linting fixes (2026-09-21)
+fbb60d8d06ae181181002fa375cd76485442e18a
+
+# style: dangling commas + typing-related linting fixes (2026-09-21)
+36ede2844ce01dde79fd1346a7e82c9c40d7f4b0
+
+# style: fix spacing and missing semicolons (2026-09-21)
+0aedf17ca44edf903535e3e9933935ef4195fcf0
+
+# style: type-related linting fixes (2026-09-21)
+ca094faa7a50eb9a9dadc6fc565119659d2fead9
+
+# style: prefer `const` declarations when no reassignment (2026-09-21)
+7c5656f314a3e7d0e8ec4e29b10d44e097ecf588
+
+# style: more readable conditions (linting) (2026-09-21)
+86b073f036b67a8afc089f519d3807ba20910a8f
+
+# style: more explicit logical operator precedence (linting fix) (2026-09-21)
+fa4e93433c4379b4025f6b376d1c356fe1be7f51
+
+# test(lint): fix various linting errors across test files (2026-09-23)
+be237550e0e4b39da303bd77f6f7cf277ffd619b
+
+# chore(lint): respect strict JSON syntax in tsconfig (2026-09-23)
+dc60b8ad68528e90ad88a417f6c046b5383f3a32
+
+# test(lint): fix linting errors across test files (2026-10-03)
+1e8b4270c2a106f775f9a7b99eebe0209dec8152
+
+# style: fix spacing (2026-10-03)
+62ac213b28769469b72a261374e21281bf7a0842
