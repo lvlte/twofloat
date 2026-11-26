@@ -170,10 +170,11 @@ filemap = (
     "archyp"    => pre_archyp,
 )
 
+mkpath("$(@__DIR__)/pre_output")
 for (name, content) in filemap
     out = JSON.json(content; pretty=true)
     # pretty and compact format
     out = replace(out, r"\[\n\s+([0-9\-.e]+),\n\s+([0-9\-.e]+)\n\s+\]" => s"[\1, \2]")
     out = replace(out, r"\[\n\s+([0-9\-.e]+),\n\s+\[([0-9\-.e]+),\s([0-9\-.e]+)\]\n\s+\]" => s"[\1, [\2, \3]]")
-    write("$(@__DIR__)/$name.json", out)
+    write("$(@__DIR__)/pre_output/$name.json", out)
 end
