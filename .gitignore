@@ -5,6 +5,6 @@
 yarn.lock
 
 /test/**/*.json
-/scripts/**/*.json
+/jl_scripts/pre_output
 
 !/test/tsconfig.json
