@@ -1,6 +1,8 @@
 /node_modules
 /dist
 /drafts
+/coverage
+/.nyc_output
 
 yarn.lock
 
