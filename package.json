@@ -56,6 +56,7 @@
     "test:nojl": "npm run pretest && npm run test:unit",
     "pretest": "npm run tscheck && npm run lint && npm run test:clean",
     "test": "npm run test:unit && npm run test:prejl && npm run test:jl",
+    "coverage": "tsdown --sourcemap -l silent && c8 npm run test:unit -- --target=esm && c8 -o coverage/jl npm run test:prejl -- --target=esm && npm run test:jl && node ./scripts/merge-coverage.ts",
     "prebuild": "rm -Rf dist && mkdir dist",
     "build": "tsdown",
     "postbuild": "publint && attw --pack . --profile strict && npm run build:smoke",
