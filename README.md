@@ -1,5 +1,10 @@
 # twofloat
 
+[![CI](https://github.com/lvlte/twofloat/actions/workflows/ci.yml/badge.svg)](https://github.com/lvlte/twofloat/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/lvlte/twofloat/graph/badge.svg)](https://codecov.io/gh/lvlte/twofloat)
+[![npm version](https://img.shields.io/npm/v/twofloat)](https://www.npmjs.com/package/twofloat)
+[![license](https://img.shields.io/github/license/lvlte/twofloat)](LICENSE)
+
 `twofloat` is a comprehensive math library for TS/JS that implements [double-double arithmetic](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format#Double-double_arithmetic), delivering **106 bits of significand precision** with minimal overhead (~31–33 significant decimal digits, without requiring bigint, strings, or heavy arbitrary-precision libraries).
 
 ## Features
