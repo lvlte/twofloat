@@ -1,5 +1,5 @@
 /**
- * @file Pre-test for arithmetic functions
+ * @file Pre-test - Basic Arithmetic Functions
  */
 
 import { writeFileSync } from 'node:fs';
@@ -24,22 +24,51 @@ import {
 import {
   type f64,
   type TwoF64,
-  normalize,
+  normalize as _normalize,
+  fast2Diff as _fast2Diff,
+  split,
+  add11,
+  add21,
+  add22,
+  mul11,
+  mul22,
+  mul21,
+  sub11,
+  sub12,
+  sub21,
+  sub22,
+  div11,
+  div12,
+  div21,
+  div22,
+  inv1,
+  inv2,
   sum1,
   prod1,
   sum2,
   prod2,
-  sub12,
-  div12,
 } from '../../../src/index.js';
 
 const timestamp = performance.now();
 
+// Wrap normalize/fast2Diff so it is tested with the |x| ≥ |y| condition satisfied
+const normalize: typeof _normalize = (x, y) => Math.abs(x) >= Math.abs(y)
+  ? _normalize(x, y)
+  : _normalize(y, x);
+const fast2Diff: typeof _fast2Diff = (x, y) => Math.abs(x) >= Math.abs(y)
+  ? _fast2Diff(x, y)
+  : _fast2Diff(-y, -x);
+
 // Functions to test grouped by signature
 const fnBySig = {
+  op1: { split, inv1 },
+  op2: { inv2 },
+  op11: { normalize, fast2Diff, add11, mul11, sub11, div11 },
+  op12: { sub12, div12 },
+  op21: { add21, mul21, sub21, div21 },
+  op22: { add22, mul22, sub22, div22 },
   opa1: { sum1, prod1 },
   opa2: { sum2, prod2 },
-  op12: { sub12, div12 },
 } satisfies FnBySigOpt;
 
 type FnBySig = typeof fnBySig;
@@ -84,23 +113,34 @@ for (let len = 3; len < 1e4; len = Math.floor(len*1.5)) {
   }
 }
 
+// Exponent range for the generated numbers (roughly the largest window for
+// which the error bounds can be checked properly since they assume no overflow
+// /underflow occurs during calculations).
 const e_shift = 0; // decrease to shift the window towards subnormals
 const emin = Math.floor(exponent(FLOAT64_MIN)/2) + e_shift;
 const emax = Math.min(0, emin) + E_SPLIT_MAX;
 
 // Fill argsList with number combinations in the domain [±2^emin, ±2^emax]
-for (const [e1, e2] of pairsInRange(emin, emax, 5)) {
+for (const [e1, e2] of pairsInRange(emin, emax, 7)) {
   for (const [s1, s2] of signCombinations) {
+    const w = random(e1, s1);
     const x = random(e1, s1);
     const y = random(e2, s2);
-    const z = random(e2 - 52, s2);
+    const z = random(e2, s2);
+
+    const wx = normalize(w, x);
     const yz = normalize(y, z);
 
-    if ([x, y, z, ...yz].some(v => !Number.isFinite(v))) {
+    if ([w, x, y, z, ...wx, ...yz].some(v => !Number.isFinite(v))) {
       continue;
     }
 
+    argsList['op1'].push([x]);
+    argsList['op2'].push([wx]);
+    argsList['op11'].push([x, y]);
     argsList['op12'].push([x, yz]);
+    argsList['op21'].push([wx, z]);
+    argsList['op22'].push([wx, yz]);
   }
 }
 

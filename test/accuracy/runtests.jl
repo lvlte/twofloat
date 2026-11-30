@@ -11,10 +11,6 @@ ENV["JULIA_DEBUG"] = debug ? "all" : ""
 
 @testset verbose=true "TwoFloat - Acccuracy // Error Bound" begin
 
-    @testset verbose=true "Main Algorithms ────────────────────" begin
-        include("./testset/algorithms.jl")
-    end
-
     @testset verbose=true "Basic Arithmetic ───────────────────" begin
         include("./testset/arithmetic.jl")
     end
