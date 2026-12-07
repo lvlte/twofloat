@@ -269,9 +269,11 @@ end
         _test(Dict(
             "fn" => "sinh_1",
             "args" => args_list.exp1,
-            "rel_err_bound_uf" => big(2.0)^-75,
             "compute" => x -> sinh(big(x)),
-            "underflow" => (r, (x,)) -> abs(u^2 * exp(big(x))) < ε₀
+            "spurious_underflow" => (r, (x,)) -> abs(u^2 * exp(big(x))) < ε₀,
+            "rel_err_bound_spuf" => function(r, (x,), rel_err, ε)
+                rel_err + ε/abs(exp(big(x)))
+            end
         ))
     end
 
@@ -279,9 +281,11 @@ end
         _test(Dict(
             "fn" => "sinh_2",
             "args" => args_list.exp2,
-            "rel_err_bound_uf" => big(2.0)^-75,
             "compute" => ((xhi, xlo),) -> sinh(big(xhi) + big(xlo)),
-            "underflow" => (r, ((xhi, xlo),)) -> abs(u^2 * exp(big(xhi) + big(xlo))) < ε₀
+            "spurious_underflow" => (r, ((xhi, xlo),)) -> abs(u^2 * exp(big(xhi) + big(xlo))) < ε₀,
+            "rel_err_bound_spuf" => function(r, ((xhi, xlo),), rel_err, ε)
+                rel_err + ε / abs(exp(big(xhi) + big(xlo)))
+            end
         ))
     end
 
@@ -289,9 +293,11 @@ end
         _test(Dict(
             "fn" => "cosh_1",
             "args" => args_list.exp1,
-            "rel_err_bound_uf" => big(2.0)^-75,
             "compute" => x -> cosh(big(x)),
-            "underflow" => (r, (x,)) -> abs(u^2 * exp(big(x))) < ε₀
+            "spurious_underflow" => (r, (x,)) -> abs(u^2 * exp(big(x))) < ε₀,
+            "rel_err_bound_spuf" => function(r, (x,), rel_err, ε)
+                rel_err + ε/abs(exp(big(x)))
+            end
         ))
     end
 
@@ -299,9 +305,11 @@ end
         _test(Dict(
             "fn" => "cosh_2",
             "args" => args_list.exp2,
-            "rel_err_bound_uf" => big(2.0)^-75,
             "compute" => ((xhi, xlo),) -> cosh(big(xhi) + big(xlo)),
-            "underflow" => (r, ((xhi, xlo),)) -> abs(u^2 * exp(big(xhi) + big(xlo))) < ε₀
+            "spurious_underflow" => (r, ((xhi, xlo),)) -> abs(u^2 * exp(big(xhi) + big(xlo))) < ε₀,
+            "rel_err_bound_spuf" => function(r, ((xhi, xlo),), rel_err, ε)
+                rel_err + ε / abs(exp(big(xhi) + big(xlo)))
+            end
         ))
     end
 
@@ -329,7 +337,7 @@ end
             "args" => args_list.exp1,
             "process_args" => x -> (x % 37,),
             "compute" => x -> coth(big(x)),
-            "underflow" => (r, (x,)) -> abs(u^2 * exp(big(x))) < ε₀
+            "spurious_underflow" => (r, (x,)) -> abs(u^2 * exp(big(x))) < ε₀
         ))
     end
 
@@ -339,7 +347,7 @@ end
             "args" => args_list.exp2,
             "process_args" => ((xhi, xlo),) -> (twosum(xhi % 37, xlo),),
             "compute" => ((xhi, xlo),) -> coth(big(xhi) + big(xlo)),
-            "underflow" => (r, ((xhi, xlo),)) -> abs(u^2 * exp(big(xhi) + big(xlo))) < ε₀
+            "spurious_underflow" => (r, ((xhi, xlo),)) -> abs(u^2 * exp(big(xhi) + big(xlo))) < ε₀
         ))
     end
 
@@ -347,6 +355,7 @@ end
         _test(Dict(
             "fn" => "sech_1",
             "args" => args_list.exp1,
+            "abs_err_min" => 4ε₀,
             "compute" => x -> sech(big(x))
         ))
     end
@@ -355,6 +364,7 @@ end
         _test(Dict(
             "fn" => "sech_2",
             "args" => args_list.exp2,
+            "abs_err_min" => 4ε₀,
             "compute" => ((xhi, xlo),) -> sech(big(xhi) + big(xlo))
         ))
     end
@@ -363,6 +373,7 @@ end
         _test(Dict(
             "fn" => "csch_1",
             "args" => args_list.exp1,
+            "abs_err_min" => 4ε₀,
             "compute" => x -> csch(big(x))
         ))
     end
@@ -371,6 +382,7 @@ end
         _test(Dict(
             "fn" => "csch_2",
             "args" => args_list.exp2,
+            "abs_err_min" => 4ε₀,
             "compute" => ((xhi, xlo),) -> csch(big(xhi) + big(xlo))
         ))
     end

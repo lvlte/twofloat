@@ -1,6 +1,8 @@
 using Test
 using JSON
 using DataStructures
+using Distributed
+using Accessors
 
 setprecision(BigFloat, 512)
 
@@ -20,7 +22,8 @@ const rel_err_default = big(1e-30)
 const rel_err_uf_default = big(1e-25)
 const abs_err_min_default = 3ε₀
 
-coverage = OrderedDict{String, Bool}()
+const coverage = OrderedDict{String, Bool}()
+const all_passed = OrderedDict{String, Bool}()
 
 struct ArgsList
     op1::Union{Vector{Tuple{Float64}},Nothing}
@@ -53,6 +56,25 @@ function twosum(x::Float64, y::Float64):: TwoF64
     return (hi, x - x1 + (y - y1))
 end
 
+function Test.record(ts::Test.DefaultTestSet, t::Union{Test.Fail, Test.Error})
+    m = match(r"^\w+", ts.description)
+    if m !== nothing
+        all_passed[m.match] = false
+    end
+    if Main.myid() == 1
+        printstyled(ts.description, ": ", color=:white)
+        if !debug && t isa Test.Fail && t.test_type == :test
+            tt = @set t.data = nothing
+            print(tt)
+        else
+            print(t)
+        end
+        println()
+    end
+    push!(ts.results, t)
+    return t
+end
+
 function _test(fn_data::Dict{String, Any})
     fn = fn_data["fn"]
     args = fn_data["args"]
@@ -61,16 +83,22 @@ function _test(fn_data::Dict{String, Any})
     process_args = get(fn_data, "process_args", nothing)
     abs_err_min = get(fn_data, "abs_err_min", abs_err_min_default)
     rel_err_bound = get(fn_data, "rel_err_bound", rel_err_default)
-    rel_err_bound_uf = get(fn_data, "rel_err_bound_uf", rel_err_uf_default)
-    abs_err_bound = get(fn_data, "abs_err_bound", (r, _) -> max(abs(rel_err_bound * r), abs_err_min))
-    abs_err_bound_uf = get(fn_data, "abs_err_bound_uf", (r, _) -> max(abs(rel_err_bound_uf * r), abs_err_min))
-    _uf = get(fn_data, "underflow", nothing)
-    underflow = iscallable(_uf) ? (r, _args) -> abs(u^2*r) < ε₀ || _uf(r, _args) : (r, _) -> abs(u^2*r) < ε₀
+    abs_err_bound = get(fn_data, "abs_err_bound", (r, _) -> abs(rel_err_bound * r))
+
+    spuf = get(fn_data, "spurious_underflow", (r, _) -> false)
+    rel_err_bound_spuf = get(fn_data, "rel_err_bound_spuf", (_...) -> rel_err_bound)
+    abs_err_bound_spuf = (r, _args) -> abs(rel_err_bound_spuf(r, _args, rel_err_bound, abs_err_min) * r)
 
     max_rel_err = (0.0, ())
     avg_psum = big(0.0)
     avg_count = 0
-    ovf_count = 0
+
+    overflow = 0
+    underflow = 0
+    spurious_overflow = 0
+    spurious_underflow = 0
+
+    all_passed[fn] = true
 
     @test length(args) == length(output)
 
@@ -82,11 +110,17 @@ function _test(fn_data::Dict{String, Any})
         z = big(zhi) + big(zlo)
         r = compute(fnargs...)
         if abs(r) > floatmax(Float64) || !isfinite(r)
+            overflow += 1
             @test !isfinite(zhi + zlo)
         elseif isnan(z)
-            ovf_count += 1 # spurious overflow
-        elseif underflow(r, fnargs)
-            @test abs(z - r) ≤ abs_err_bound_uf(r, fnargs)
+            # assume spurious overflow
+            spurious_overflow += 1
+        elseif abs(r) * u^2 < ε₀
+            underflow += !(r == 0 == z)
+            @test abs(z - r) ≤ abs_err_bound(r, fnargs) + abs_err_min
+        elseif spuf(r, fnargs)
+            spurious_underflow += 1
+            @test abs(z - r) ≤ abs_err_bound_spuf(r, fnargs)
         else
             rel_err = abs((z - r) / r)
             avg_psum, avg_count = avg_psum + rel_err, avg_count + 1
@@ -99,11 +133,25 @@ function _test(fn_data::Dict{String, Any})
 
     coverage[fn] = true
     max_err, max_args = max_rel_err
-    avg = Float64(avg_psum / avg_count)
+    avg = avg_count > 0 ? Float64(avg_psum / avg_count) : 0.0
+
     if verbose
-        @info "$fn relative error" avg max=max_err max_args overflow=ovf_count
-    else
-        @info "$fn relative error" avg max=max_err
+        @info("$fn relative error", avg, max=max_err, (debug ? (;
+            max_args,
+            normal=avg_count,
+            overflow,
+            spurious_overflow,
+            underflow,
+            spurious_underflow,
+            total=length(args)
+        ) : (;))...)
+        println()
+    elseif use_ansi
+        check, color = all_passed[fn] ? ("  ✓ ", :green) : ("  ✗ ", :red)
+        print("\033[2K")
+        printstyled(check; color)
+        print(fn, "\r")
+        flush(stdout)
     end
-    println()
 end
+

@@ -33,7 +33,7 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "cube_1",
             "args" => args_list.op1,
-            "rel_err_bound" => 3u^2/2 + 4u^3,
+            "rel_err_bound" => 1.5u^2 + 4u^3,
             "compute" => x -> big(x)^3
         ))
     end
@@ -51,7 +51,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "_linpow_1",
             "args" => args_list.op1n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "process_args" => (x, n) -> (x, abs(n)),
             "compute" => (x, n) -> big(x)^n
@@ -63,7 +62,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "_logpow_1",
             "args" => args_list.op1n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "process_args" => (x, n) -> (x, abs(n)),
             "compute" => (x, n) -> big(x)^n
@@ -74,7 +72,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "_logpowltr",
             "args" => args_list.op1n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "process_args" => (x, n) -> (x, abs(n)),
             "compute" => (x, n) -> big(x)^n
@@ -85,7 +82,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "_linpow_2",
             "args" => args_list.op2n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "process_args" => ((xhi, xlo), n) -> ((xhi, xlo), abs(n)),
             "compute" => ((xhi, xlo), n) -> (big(xhi) + big(xlo))^n
@@ -96,7 +92,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "_logpow_2",
             "args" => args_list.op2n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "process_args" => ((xhi, xlo), n) -> ((xhi, xlo), abs(n)),
             "compute" => ((xhi, xlo), n) -> (big(xhi) + big(xlo))^n
@@ -107,10 +102,12 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "powint_1",
             "args" => args_list.op1n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "compute" => (x, n) -> big(x)^n,
-            "underflow" => (r, (x, n)) -> n < 0 && abs(u^2/r) < ε₀
+            "spurious_underflow" => (r, (x, n)) -> n < 0 && abs(u^2/r) < ε₀,
+            "rel_err_bound_spuf" => function(r, (x, n), rel_err, ε)
+                rel_err + abs(ε*r) # abs(ε/inv(r))
+            end
         ))
     end
 
@@ -118,10 +115,12 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "powint_2",
             "args" => args_list.op2n,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-95,
             "compute" => ((xhi, xlo), n) -> (big(xhi) + big(xlo))^n,
-            "underflow" => (r, (x, n)) -> n < 0 && abs(u^2/r) < ε₀
+            "spurious_underflow" => (r, (x, n)) -> n < 0 && abs(u^2/r) < ε₀,
+            "rel_err_bound_spuf" => function(r, (x, n), rel_err, ε)
+                rel_err + abs(ε*r) # abs(ε/inv(r))
+            end
         ))
     end
 
@@ -129,7 +128,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "pow_11",
             "args" => args_list.op11,
-            "rel_err_bound_uf" => big(2.0)^-78, # 3ε₀
             "rel_err_bound" => big(2.0)^-90,
             "process_args" => (x, p) -> (abs(x), p),
             "compute" => (x, p) -> big(x)^p
@@ -140,7 +138,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "pow_12",
             "args" => args_list.op12,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-90,
             "process_args" => (x, p) -> (abs(x), p),
             "compute" => (x, (phi, plo)) -> big(x)^(big(phi) + big(plo))
@@ -151,7 +148,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "pow_21",
             "args" => args_list.op21,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-90,
             "process_args" => ((xhi, xlo), p) -> xhi < 0 ? ((-xhi, -xlo), p) : ((xhi, xlo), p),
             "compute" => ((xhi, xlo), p) -> (big(xhi) + big(xlo))^p
@@ -162,7 +158,6 @@ merge!(coverage, OrderedDict(keys(fn_output) .=> false))
         _test(Dict(
             "fn" => "pow_22",
             "args" => args_list.op22,
-            "rel_err_bound_uf" => big(2.0)^-78,
             "rel_err_bound" => big(2.0)^-90,
             "process_args" => ((xhi, xlo), p) -> xhi < 0 ? ((-xhi, -xlo), p) : ((xhi, xlo), p),
             "compute" => ((xhi, xlo), (phi, plo)) -> (big(xhi) + big(xlo))^(big(phi) + big(plo))
