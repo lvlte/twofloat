@@ -8,7 +8,7 @@ export default defineConfig([{
   platform: 'neutral',
   target: 'es2016',
   unbundle: true,
-  entry: './src/index.ts',
+  entry: { index: 'src/index.ts' },
   outDir: './dist/esm',
   tsconfig: './tsconfig.json',
   fixedExtension: false,
@@ -22,7 +22,9 @@ export default defineConfig([{
   platform: 'node',
   target: 'es2016',
   unbundle: true,
-  entry: 'src/index.ts',
+  entry: {
+    index: 'src/exports.ts',
+  },
   outDir: './dist/cjs',
   tsconfig: './tsconfig-cjs.json',
   outExtensions() {
@@ -43,7 +45,9 @@ export default defineConfig([{
   platform: 'neutral',
   target: 'es2016',
   outDir: './dist/umd',
-  entry: './src/index.ts',
+  entry: {
+    index: 'src/exports.ts',
+  },
   globalName: 'twofloat',
   minify: true,
   sourcemap: true,

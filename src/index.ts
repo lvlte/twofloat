@@ -4,9 +4,7 @@
  * @module twofloat
  */
 
-export * from './base/common.js';
-export * from './base/eft.js';
-export * from './base/compare.js';
-export * from './arithmetic/index.js';
-export * from './math/index.js';
-export * from './convert/twof64.js';
+import * as twofloat from './exports.js';
+
+export * from './exports.js';
+export default twofloat;
