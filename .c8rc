@@ -4,7 +4,9 @@
     "dist/esm/**/*.js"
   ],
   "exclude": [
-    "dist/esm/**/*.d.ts"
+    "dist/**/*.d.ts",
+    "dist/**/exports.js",
+    "dist/**/_virtual/**"
   ],
   "reporter": [
     "json"
